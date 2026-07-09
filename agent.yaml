@@ -1,0 +1,6 @@
+name: parser-agent
+description: 버그 리포트 원문을 구조화된 claim JSON으로 변환하는 parser agent
+
+env:
+  required:
+    - UPSTAGE_API_KEY
