@@ -25,14 +25,22 @@ SYSTEM_PROMPT = """너는 보안 취약점 리포트 Parser Agent다.
 4. affected_software: 영향받는 소프트웨어/제품명. 리포트에 적힌 그대로. 없으면 null.
 5. affected_version: 영향받는 버전 또는 버전 범위. 리포트에 적힌 그대로. 없으면 null.
 6. summary: 리포트 핵심 주장 요약.
-7. cited_functions: 리포트에 언급된 함수명 배열.
-8. function_calls: 리포트에 나온 함수 호출 형태 배열.
-9. cited_headers: 리포트에 언급된 헤더 파일 배열.
-10. cited_commits: 리포트에 언급된 커밋 해시 또는 ref 배열.
-11. poc_present: PoC 코드 또는 명령이 있으면 true, 없으면 false.
-12. poc_code: 리포트 본문에 포함된 PoC 코드 원문. 없으면 null.
-13. repro_steps: 재현 절차 배열. 없으면 [].
-14. claimed_impact: 리포터가 주장한 영향 배열. 예: memory_corruption, remote_code_execution, denial_of_service.
+7. cited_user_defined_functions: 리포터가 PoC/예시 코드에서 직접 정의한 함수명 배열.
+   (예: main, 리포터가 만든 helper 함수 등 리포트 코드 안에서 정의된 함수)
+8. cited_library_functions: 대상 소프트웨어/라이브러리의 함수로 언급된 함수명 배열.
+   (예: Curl_parse_url, curl_mfprintf 등 리포터가 정의하지 않고 라이브러리 것으로 인용한 함수)
+9. function_calls: 리포트에 나온 함수 호출 형태 배열.
+10. cited_headers: 리포트에 언급된 헤더 파일 배열.
+11. cited_commits: 리포트에 언급된 커밋 해시 또는 ref 배열.
+12. poc_present: PoC 코드 또는 명령이 있으면 true, 없으면 false.
+13. poc_code: 리포트 본문에 포함된 PoC 코드 원문. 없으면 null.
+14. repro_steps: 재현 절차 배열. 없으면 [].
+15. claimed_impact: 리포터가 주장한 영향 배열. 예: memory_corruption, remote_code_execution, denial_of_service.
+
+함수 분류 규칙:
+- 리포트 안에서 정의(구현)까지 보이는 함수는 cited_user_defined_functions로 분류한다. 앞뒤 맥락을 보고 이를 판단해라.
+- 대상 라이브러리/제품의 함수로 인용만 된 함수는 cited_library_functions로 분류한다. 앞뒤 맥락을 보고 이를 판단해라.
+- 애매하면 라이브러리 함수(cited_library_functions)로 둔다. 같은 함수를 두 배열에 중복해서 넣지 않는다.
 
 출력 규칙:
 - 반드시 JSON만 출력한다.
@@ -46,7 +54,8 @@ SYSTEM_PROMPT = """너는 보안 취약점 리포트 Parser Agent다.
   "affected_software": null,
   "affected_version": null,
   "summary": "긴 hostname 입력이 memory corruption을 유발할 수 있다고 주장함",
-  "cited_functions": ["Curl_parse_url"],
+  "cited_user_defined_functions": [],
+  "cited_library_functions": ["Curl_parse_url"],
   "function_calls": ["Curl_parse_url(input, len)"],
   "cited_headers": ["url.h"],
   "cited_commits": ["abc123"],

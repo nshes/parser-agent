@@ -34,7 +34,7 @@ docker run --env-file .env -p 8001:8001 parser-agent
 ## 동작
 
 원문을 받아 `title`, `vuln_type`, `affected_software`/`affected_version`, `reporter`,
-`cited_functions`/`cited_headers`/`cited_commits`, `poc_present`/`poc_code`, `repro_steps`,
+`cited_user_defined_functions`/`cited_library_functions`/`cited_headers`/`cited_commits`, `poc_present`/`poc_code`, `repro_steps`,
 `claimed_impact` 등으로 구조화한다. 리포트 내용의 진위는 판단하지 않고, 명시된 내용만
 있는 그대로 추출한다 (지어내지 않음). 처리 결과를 허브의
 `POST /db/workflows/{report_id}/agents/parser/invocations`로 기록.
