@@ -1,6 +1,15 @@
-name: parser-agent
+name: parser
 description: 버그 리포트 원문을 구조화된 claim JSON으로 변환하는 parser agent
 
 env:
   required:
     - UPSTAGE_API_KEY
+    - HUB_BASE_URL
+  optional:
+    - ORCHESTRATOR_API_KEY
+
+endpoints:
+  health: GET /health
+  invoke: POST /invoke
+
+port: 8001
