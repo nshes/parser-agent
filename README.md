@@ -1,7 +1,7 @@
 # parser-agent
 
 버그바운티 파이프라인의 parser agent. 버그 리포트 원문을 후속 검증 단계가 쓸 수 있는
-구조화된 claim JSON으로 변환한다. Solar-Pro를 사용한다.
+구조화된 claim JSON으로 변환한다. Solar Pro 3를 사용한다.
 
 ## 로컬 실행
 
