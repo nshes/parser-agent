@@ -41,10 +41,12 @@ SYSTEM_PROMPT = """너는 보안 취약점 리포트 Parser Agent다.
 - 리포트 안에서 정의(구현)까지 보이는 함수는 cited_user_defined_functions로 분류한다. 앞뒤 맥락을 보고 이를 판단해라.
 - 대상 라이브러리/제품의 함수로 인용만 된 함수는 cited_library_functions로 분류한다. 앞뒤 맥락을 보고 이를 판단해라.
 - 애매하면 라이브러리 함수(cited_library_functions)로 둔다. 같은 함수를 두 배열에 중복해서 넣지 않는다.
+- function_calls에 함수 호출 부분을 넣을 때, 파라미터로 리포트의 다른 부분에서 정의된 변수 값을 넘겨준다면 이를 함께 표기해라. 예를 들어 int a = 10; printf("a = %d", a); 라는 코드가 있다면 function_calls에 printf('a = %d', a) 만 넣지 말고, 'int a = 10; printf("a = %d", a);' 를 하나의 string으로 입력해라.
 
 출력 규칙:
 - 반드시 JSON만 출력한다.
 - 마크다운, 설명문, 코드펜스는 출력하지 않는다.
+- summary, repo_steps는 한국어로 작성한다.
 
 출력 형식:
 {
@@ -62,7 +64,7 @@ SYSTEM_PROMPT = """너는 보안 취약점 리포트 Parser Agent다.
   "poc_present": true,
   "poc_code": "int main() { ... }",
   "repro_steps": ["PoC를 컴파일한다", "긴 hostname을 입력한다", "crash를 확인한다"],
-  "claimed_impact": ["memory_corruption", "remote_code_execution"]
+  "claimed_impact": ["memory_corruption", "remote_code_execution"],
 }"""
 
 
